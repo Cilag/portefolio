@@ -69,9 +69,9 @@ const Skills = () => (
           <span className="label mb-3 !text-accent">[{g.id}]</span>
           <h3 className="font-tape text-2xl uppercase leading-none tracking-tight">{g.label}</h3>
           <p className="mb-6 mt-3 text-sm font-light leading-relaxed text-dim">{g.pitch}</p>
-          <ul className="space-y-3">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-1">
             {g.items.map((item) => (
-              <li key={item} className="flex items-center gap-3 text-base">
+              <li key={item} className="flex items-center gap-3 text-sm sm:text-base">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-accent">
                   <Icon name={item} className="h-5 w-5" />
                 </span>

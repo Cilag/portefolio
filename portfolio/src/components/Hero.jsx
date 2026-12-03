@@ -70,7 +70,7 @@ const Hero = () => (
         <img
           src={profilePic}
           alt="Portrait de Guillaume Ozoux"
-          className="h-full max-h-[460px] w-full object-cover grayscale md:max-h-none"
+          className="h-full max-h-[460px] w-full object-cover md:max-h-none"
         />
         <span className="label absolute bottom-3 left-3 bg-ink/80 px-2 py-1 text-paper">{IDENTITY.city}</span>
       </Tile>

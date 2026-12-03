@@ -6,7 +6,7 @@ const Contact = () => (
     <Reveal>
       <span className="label">(05) Contact —</span>
       <p className="mt-6 max-w-3xl text-xl font-light text-dim">
-        Une alternance, un projet, une question sur le homelab ? Écrivez-moi.
+        Un CDI, un CDD, un projet ou une question sur le homelab ? Écrivez-moi.
       </p>
     </Reveal>
     <Reveal delay={0.1}>

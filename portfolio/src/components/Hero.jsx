@@ -132,7 +132,7 @@ const Hero = () => (
         <span className="mt-6 font-tape text-3xl uppercase leading-[0.95]">
           Écris-moi <span className="inline-block transition-transform group-hover:translate-x-1">↗</span>
         </span>
-        <span className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em]">Alternance infra · Bordeaux</span>
+        <span className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em]">CDI / CDD infra · Bordeaux</span>
       </Tile>
     </div>
   </section>

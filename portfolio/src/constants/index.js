@@ -2,11 +2,11 @@ export const IDENTITY = {
   name: "Guillaume Ozoux",
   role: "Infrastructure système & réseau",
   city: "Bordeaux, France",
-  status: "Recherche d'alternance",
+  status: "Recherche de CDI / CDD",
   github: "https://github.com/Cilag",
 };
 
-export const HERO_CONTENT = `Je construis, je documente et je fais tourner ma propre infrastructure : un serveur Proxmox à la maison, une dizaine de services en conteneurs, des sauvegardes qui se restaurent vraiment et des outils qui se surveillent tout seuls. Étudiant à Ynov Bordeaux, je cherche une alternance en infrastructure système et réseau.`;
+export const HERO_CONTENT = `Je construis, je documente et je fais tourner ma propre infrastructure : un serveur Proxmox à la maison, une dizaine de services en conteneurs, des sauvegardes qui se restaurent vraiment et des outils qui se surveillent tout seuls. Actuellement en alternance, je cherche un CDI ou un CDD en infrastructure système et réseau.`;
 
 export const ABOUT_TEXT = [
   `Tout a commencé par une question simple : comment ça marche, vraiment ? Depuis, j'apprends en construisant. Mon homelab est mon atelier : chaque service y est décrit dans un dépôt Git, déployé par une seule commande, sauvegardé automatiquement et surveillé.`,
@@ -16,7 +16,7 @@ export const ABOUT_TEXT = [
 export const FACTS = [
   { label: "Basé à", value: "Bordeaux" },
   { label: "École", value: "Ynov Bordeaux" },
-  { label: "Recherche", value: "Alternance infra" },
+  { label: "Recherche", value: "CDI / CDD infra" },
   { label: "Terrain de jeu", value: "Proxmox, Docker, Linux" },
 ];
 

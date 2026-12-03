@@ -1,33 +1,23 @@
-import About from "./components/About"
-import Experience from "./components/Experience"
-import Hero from "./components/Hero"
-import NavBar from "./components/NavBar"
-import Projects from "./components/Projects"
-import Technologies from "./components/Technologies"
-import Contact from "./components/Contact"
+import NavBar from "./components/NavBar";
+import Hero from "./components/Hero";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import About from "./components/About";
+import Experience from "./components/Experience";
+import Contact from "./components/Contact";
 
+const App = () => (
+  <div className="overflow-x-hidden">
+    <NavBar />
+    <main className="mx-auto max-w-[1600px] px-4 md:px-10">
+      <Hero />
+      <Projects />
+      <Skills />
+      <About />
+      <Experience />
+      <Contact />
+    </main>
+  </div>
+);
 
-const App = () => {
-  return (
-    <div className="overflow-x-hidden text-neutral-300 antialiased">
-      <div className="fixed top-0 -z-10 h-full w-full" >
-      <div class="relative h-full w-full bg-slate-800">
-        <div class="absolute bottom-0 left-[-15%] right-0 top-[-10%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_farthest-side,rgba(255,0,182,.15),rgba(255,255,255,0))]"></div>
-        <div class="absolute bottom-0 right-[-15%] top-[50%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_farthest-side,rgba(255,0,182,.15),rgba(255,255,255,0))]"></div>
-        </div>
-      </div>
-      
-      <div className="container mx-auto px-8">
-        <NavBar />
-        <Hero />
-        <About />
-        <Technologies />
-        <Experience />
-        <Projects />
-        <Contact />
-      </div>
-    </div>
-  )
-}
-
-export default App
+export default App;

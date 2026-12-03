@@ -1,59 +1,30 @@
-import React from 'react'
-import { EXPERIENCES } from '../constants'
-import { motion } from 'framer-motion'
-import cheops from '../assets/cheopsimg.png'
+import { EXPERIENCES } from "../constants";
+import SectionHead from "./SectionHead";
+import Reveal from "./Reveal";
 
-const Experience = () => {
-  return (
-    <div className="border-b border-neutral-500 pb-4 lg:mb-35">
-        <motion.h1
-        whileInView={{ opacity: 1, x: 0}}
-        initial={{ opacity: 0, x: -100 }}
-        transition={{ duration: 1 }}
-        className="my-20 text-center text-4xl">Experience</motion.h1>
-        <div>
-            {EXPERIENCES.map((experience, index) => (
-                <div key={index} className="mr-10 flex flex-wrap lg:justify-center">
-                    <motion.div
-                    whileInView={{ opacity: 1, x: 0}}
-                    initial={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 1 }}
-                    className="w-1/10 justify-end">
-                        <p className="mb-2 text-sm text-neutral-400">{experience.year}</p>
-                    </motion.div>
-                    <motion.div
-                    initial={{x: 100, opacity: 0}}
-                    animate={{x: 0, opacity: 1}}
-                    transition={{duration: 1, delay: 1.2}}
-                    className="w-full lg:w-1/4">
-                        <div className="flex-wrap items-center justify-center mr-20 mt-10">
-                            <img className="" src={cheops} alt="about" />
-                        </div>
-                    </motion.div>
-                    <motion.div
-                    whileInView={{ opacity: 1, x: 0}}
-                    initial={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 1 }}
-                    className="w-full max-w-xl lg:w-3/4">
-                        <h6 className="mb-2 font-semibold">
-                            {experience.role} -{' '}
-                            <span className="txt-sm ">{experience.company}</span>
-                        </h6>
-                        <p className="mb-4 text-neutral-400">{experience.description}</p>
-                        {experience.technologies.map((tech, index) => (
-                            <span
-                              key={index}
-                              className="mr-2 mt-4 rounded bg-neutral-900 px-2 py-1 text-sm font-medium"
-                            >
-                              {tech}
-                            </span>
-                        ))}
-                    </motion.div>
-                </div>
-            ))}
-        </div>
-    </div>
-  )
-}
+const Experience = () => (
+  <section id="parcours" className="scroll-mt-24 py-24 md:py-40">
+    <SectionHead index="04" title="Parcours" aside="Expériences" />
+    <ul>
+      {EXPERIENCES.map((e) => (
+        <Reveal as="li" key={e.role} className="grid grid-cols-12 gap-x-4 gap-y-4 border-b border-line py-8">
+          <span className="label col-span-12 md:col-span-2">{e.year} —</span>
+          <div className="col-span-12 md:col-span-4">
+            <h3 className="font-display text-3xl leading-tight md:text-4xl">{e.role}</h3>
+            <p className="mt-1 italic text-dim">{e.company}</p>
+          </div>
+          <div className="col-span-12 md:col-span-5 md:col-start-8">
+            <p className="mb-4 font-light leading-relaxed">{e.description}</p>
+            <ul className="flex flex-wrap gap-2">
+              {e.technologies.map((t) => (
+                <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-dim">{t}</li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      ))}
+    </ul>
+  </section>
+);
 
-export default Experience
+export default Experience;

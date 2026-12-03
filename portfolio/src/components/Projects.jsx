@@ -1,11 +1,26 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PROJECTS } from "../constants";
+import { PROJECT_ICONS, DEVICE_ICONS } from "../constants/icons";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
 
 const FILTERS = ["Tout", "Infrastructure", "Service", "Application"];
 const pad = (n) => String(n).padStart(2, "0");
+
+const ProjectIcon = ({ title }) => {
+  const C = PROJECT_ICONS[title];
+  return (
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line text-accent transition-colors group-hover:border-accent md:h-14 md:w-14">
+      {C && <C className="h-5 w-5 md:h-7 md:w-7" aria-hidden />}
+    </span>
+  );
+};
+
+const DeviceIcon = ({ name }) => {
+  const C = DEVICE_ICONS[name.split(" ")[0]];
+  return C ? <C className="h-3.5 w-3.5" aria-hidden /> : null;
+};
 
 const ProjectRow = ({ project, number, open, onToggle }) => (
   <li className="border-b border-line">
@@ -16,8 +31,9 @@ const ProjectRow = ({ project, number, open, onToggle }) => (
       className="group grid w-full grid-cols-12 items-baseline gap-x-4 py-6 text-left transition-colors md:py-8"
     >
       <span className="label col-span-2 transition-colors group-hover:text-accent md:col-span-1">({pad(number)})</span>
-      <span className="col-span-10 font-display text-4xl leading-none transition-transform duration-500 group-hover:translate-x-3 md:col-span-6 md:text-6xl">
-        {project.title}
+      <span className="col-span-10 flex items-center gap-4 font-display text-4xl leading-none transition-transform duration-500 group-hover:translate-x-3 md:col-span-6 md:gap-6 md:text-6xl">
+        <ProjectIcon title={project.title} />
+        <span>{project.title}</span>
       </span>
       <span className="col-span-5 col-start-3 mt-3 text-sm text-dim md:col-span-2 md:col-start-auto md:mt-0">
         {project.category}
@@ -57,7 +73,8 @@ const ProjectRow = ({ project, number, open, onToggle }) => (
                   <span className="label mb-2 block">Objets connectés —</span>
                   <ul className="flex flex-wrap gap-2">
                     {project.devices.map((d) => (
-                      <li key={d} className="border border-comp/40 px-3 py-1 font-mono text-xs text-comp">
+                      <li key={d} className="flex items-center gap-2 border border-comp/40 px-3 py-1 font-mono text-xs text-comp">
+                        <DeviceIcon name={d} />
                         {d}
                       </li>
                     ))}

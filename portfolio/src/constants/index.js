@@ -25,24 +25,28 @@ export const SKILLS = [
   {
     id: "01",
     label: "Systèmes & virtualisation",
+    pitch: "Administrer des serveurs Linux et Windows, virtualiser et conteneuriser des services.",
     tone: "mauve",
     items: ["Proxmox", "Linux", "Windows Server", "VMware", "VirtualBox", "Vagrant", "Docker", "LXC", "systemd"],
   },
   {
     id: "02",
     label: "Réseau & sécurité",
+    pitch: "Segmenter un réseau, exposer des services en HTTPS, filtrer et chiffrer.",
     tone: "comp",
     items: ["GNS3", "VyOS", "VLAN", "WireGuard", "DNS / AdGuard", "Caddy", "PKI interne", "nftables", "sops / age"],
   },
   {
     id: "03",
     label: "Automatisation & ops",
+    pitch: "Déployer en une commande, scripter, sauvegarder et superviser.",
     tone: "paper",
     items: ["Ansible", "Terraform", "Bash", "PowerShell", "GitHub Actions", "restic", "Uptime Kuma", "GCP"],
   },
   {
     id: "04",
     label: "Développement",
+    pitch: "Écrire des scripts, des API et des interfaces web, et les tester.",
     tone: "outline",
     items: ["Python", "Go", "C#", "Java", "JavaScript", "TypeScript", "React", "PHP", "MySQL", "PostgreSQL", "Unity", "Figma"],
   },

@@ -1,4 +1,5 @@
 import { LANGUES, SAVOIR_FAIRE, SKILLS } from "../constants";
+import { SKILL_ICONS } from "../constants/icons";
 import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
 
@@ -17,6 +18,11 @@ const MOTION = [
   { rotate: "rotate-[3deg]", anim: "animate-marquee-reverse", duration: "36s" },
 ];
 
+const Icon = ({ name, className }) => {
+  const C = SKILL_ICONS[name];
+  return C ? <C className={className} aria-hidden /> : null;
+};
+
 const Tape = ({ group, index }) => {
   const m = MOTION[index % MOTION.length];
   const items = [...group.items, ...group.items, ...group.items, ...group.items];
@@ -24,10 +30,10 @@ const Tape = ({ group, index }) => {
     <div
       className={`tape relative -mx-[10vw] ${m.rotate} ${TONES[group.tone]} ${index ? "mt-5 md:mt-12" : ""}`}
       style={{ zIndex: SKILLS.length - index }}
-      aria-label={`${group.label} : ${group.items.join(", ")}`}
+      aria-hidden
     >
       <div className="flex overflow-hidden py-3 md:py-4">
-        <div className={`tape-track flex w-max ${m.anim}`} style={{ animationDuration: m.duration }} aria-hidden>
+        <div className={`tape-track flex w-max ${m.anim}`} style={{ animationDuration: m.duration }}>
           {items.map((item, i) => (
             <span key={i} className="flex items-center whitespace-nowrap font-tape text-2xl uppercase tracking-tight md:text-5xl">
               {i % group.items.length === 0 && (
@@ -35,6 +41,7 @@ const Tape = ({ group, index }) => {
                   [{group.id}] {group.label}
                 </span>
               )}
+              <Icon name={item} className="mr-3 h-6 w-6 shrink-0 md:h-10 md:w-10" />
               {item}
               <span className="mx-4 opacity-60 md:mx-6">{"///"}</span>
             </span>
@@ -47,13 +54,36 @@ const Tape = ({ group, index }) => {
 
 const Skills = () => (
   <section id="competences" className="scroll-mt-24 py-24 md:py-40">
-    <SectionHead index="02" title="Compétences" aside="Ça tourne en boucle — survoler pour figer" />
+    <SectionHead index="02" title="Compétences" aside="Stack technique — en un coup d'œil" />
+
+    {/* Bandeaux décoratifs ; la grille dessous porte l'information lisible. */}
     <div className="relative my-16 py-6 md:my-24 md:py-10">
       {SKILLS.map((g, i) => (
         <Tape key={g.id} group={g} index={i} />
       ))}
     </div>
-    <div className="grid gap-12 md:grid-cols-12">
+
+    <div className="grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+      {SKILLS.map((g, i) => (
+        <Reveal key={g.id} delay={i * 0.05} className="flex flex-col bg-ink p-6 md:p-8">
+          <span className="label mb-3 !text-accent">[{g.id}]</span>
+          <h3 className="font-tape text-2xl uppercase leading-none tracking-tight">{g.label}</h3>
+          <p className="mb-6 mt-3 text-sm font-light leading-relaxed text-dim">{g.pitch}</p>
+          <ul className="space-y-3">
+            {g.items.map((item) => (
+              <li key={item} className="flex items-center gap-3 text-base">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-accent">
+                  <Icon name={item} className="h-5 w-5" />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ))}
+    </div>
+
+    <div className="mt-16 grid gap-12 md:grid-cols-12">
       <Reveal className="md:col-span-7">
         <span className="label mb-4 block">Savoir-faire —</span>
         <ul className="border-t border-line">

@@ -52,6 +52,18 @@ const ProjectRow = ({ project, number, open, onToggle }) => (
                   </li>
                 ))}
               </ul>
+              {project.devices && (
+                <div className="mt-6">
+                  <span className="label mb-2 block">Objets connectés —</span>
+                  <ul className="flex flex-wrap gap-2">
+                    {project.devices.map((d) => (
+                      <li key={d} className="border border-comp/40 px-3 py-1 font-mono text-xs text-comp">
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {project.link && (
                 <a href={project.link} target="_blank" rel="noreferrer" className="link-underline mt-6 inline-block text-comp">
                   Voir le site ↗

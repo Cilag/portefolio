@@ -9,7 +9,7 @@ export const IDENTITY = {
 export const HERO_CONTENT = `Je construis, je documente et je fais tourner ma propre infrastructure : un serveur Proxmox à la maison, une dizaine de services en conteneurs, des sauvegardes qui se restaurent vraiment et des outils qui se surveillent tout seuls. Étudiant à Ynov Bordeaux, je cherche une alternance en infrastructure système et réseau.`;
 
 export const ABOUT_TEXT = [
-  `Tout a commencé par une question simple : comment ça marche, vraiment ? Depuis, j'apprends en construisant. Mon homelab est mon atelier : chaque service y est décrit dans un dépôt Git, déployé par une seule commande, sauvegardé chaque nuit et surveillé.`,
+  `Tout a commencé par une question simple : comment ça marche, vraiment ? Depuis, j'apprends en construisant. Mon homelab est mon atelier : chaque service y est décrit dans un dépôt Git, déployé par une seule commande, sauvegardé automatiquement et surveillé.`,
   `J'aime les choses sobres et solides : des versions épinglées, des secrets chiffrés, des tests de santé qui vérifient le vrai service et pas seulement le conteneur, et une procédure de reconstruction chronométrée plutôt que supposée.`,
 ];
 
@@ -109,7 +109,7 @@ export const PROJECTS = [
     year: "2026",
     summary: "Un gestionnaire de mots de passe hébergé à la maison.",
     description:
-      "Serveur compatible Bitwarden, joignable uniquement en HTTPS par le proxy. Le port n'accepte que le proxy grâce à une règle iptables réappliquée à chaque démarrage, la base Postgres vit sur un réseau Docker interne, et trois protections se cumulent : export pg_dump nocturne, sauvegarde du LXC et deux sondes de supervision.",
+      "Serveur compatible Bitwarden, joignable uniquement en HTTPS par le proxy. Le port n'accepte que le proxy grâce à une règle iptables réappliquée à chaque démarrage, la base Postgres vit sur un réseau Docker interne, et trois protections se cumulent : export pg_dump automatique, sauvegarde du LXC et deux sondes de supervision.",
     technologies: ["Vaultwarden", "PostgreSQL", "iptables", "restic"],
   },
   {
@@ -127,16 +127,16 @@ export const PROJECTS = [
     year: "2026",
     summary: "Des sauvegardes qu'un hôte compromis ne peut pas effacer.",
     description:
-      "Chaque hôte se sauvegarde chaque nuit vers un serveur restic en mode ajout seul, avec un dépôt privé par hôte. Les bases sont exportées avant l'envoi, un ménage et une vérification tournent depuis l'hôte Proxmox, et une copie hors site vers Backblaze B2 est prête à être activée.",
+      "Chaque hôte se sauvegarde automatiquement vers un serveur restic en mode ajout seul, avec un dépôt privé par hôte. Les bases sont exportées avant l'envoi, un ménage et une vérification tournent depuis l'hôte Proxmox, et une copie hors site vers Backblaze B2 est prête à être activée.",
     technologies: ["restic", "rest-server", "pg_dump", "cron"],
   },
   {
     title: "Supervision Uptime Kuma",
     category: "Service",
     year: "2026",
-    summary: "Savoir le matin si la nuit s'est bien passée.",
+    summary: "Savoir tout de suite si un service ou une sauvegarde a raté.",
     description:
-      "Sondes HTTPS qui vérifient vraiment le certificat de la CA interne, et moniteurs « push » envoyés par chaque sauvegarde nocturne uniquement si toutes les piles de l'hôte ont réussi : une sauvegarde oubliée se voit le lendemain.",
+      "Sondes HTTPS qui vérifient vraiment le certificat de la CA interne, et moniteurs « push » envoyés par chaque sauvegarde uniquement si toutes les piles de l'hôte ont réussi : une sauvegarde oubliée ne passe pas inaperçue.",
     technologies: ["Uptime Kuma", "HTTPS", "Monitoring"],
   },
   {
@@ -158,15 +158,6 @@ export const PROJECTS = [
     technologies: ["systemd", "nftables", "Python", "LXC"],
   },
   {
-    title: "Assistant de candidatures",
-    category: "Application",
-    year: "2026",
-    summary: "Un assistant pour les candidatures France Travail.",
-    description:
-      "Application web avec API, tâches de fond planifiées et scan quotidien des offres. Les images sont désignées par le sha du commit, seul nginx est exposé, et c'est la pile qui a servi à valider la procédure de reconstruction complète.",
-    technologies: ["FastAPI", "Next.js", "PostgreSQL", "Redis", "Celery"],
-  },
-  {
     title: "Routeur VyOS",
     category: "Infrastructure",
     year: "2026",
@@ -176,13 +167,21 @@ export const PROJECTS = [
     technologies: ["VyOS", "VLAN", "WireGuard", "Ansible"],
   },
   {
-    title: "Home Assistant",
+    title: "Home Assistant & objets connectés",
     category: "Service",
     year: "2026",
-    summary: "La maison, ses automatisations et son tableau de bord.",
+    summary: "La maison, ses objets connectés et son assistant vocal.",
     description:
-      "Configuration complète de la maison versionnée dans Git : automatisations, tableaux de bord, thème et intégrations sur mesure, reliés à l'assistant vocal Jarvis et aux alertes du serveur.",
-    technologies: ["Home Assistant", "YAML", "Python"],
+      "Configuration complète de la maison versionnée dans Git : automatisations, tableau de bord, thème et intégrations sur mesure, avec la logique testée hors de Home Assistant et un retour arrière automatique si une configuration est refusée. Elle pilote les objets connectés de l'appartement, isolés sur leur propre réseau, et l'assistant vocal Jarvis.",
+    technologies: ["Home Assistant", "Python", "YAML", "Réseau IoT isolé"],
+    devices: [
+      "Philips Hue Color Lamp",
+      "Philips Hue Color Luster",
+      "Philips Hue Play HDMI Sync Box",
+      "SwitchBot Meter Plus",
+      "Dreame D10 Plus Gen 2",
+      "Freebox Pop",
+    ],
   },
   {
     title: "Melosphere",

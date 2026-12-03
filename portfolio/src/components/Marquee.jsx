@@ -8,7 +8,7 @@ const Marquee = () => {
         {items.map((t, i) => (
           <span key={i} className="flex items-center font-display text-4xl md:text-6xl" aria-hidden={i >= TECHNOLOGIES.length}>
             <span className={i % 2 ? "italic text-dim" : ""}>{t}</span>
-            <span className="mx-8 text-2xl text-accent">✳</span>
+            <span className={`mx-8 text-2xl ${i % 3 === 2 ? "text-comp" : "text-accent"}`}>✳</span>
           </span>
         ))}
       </div>

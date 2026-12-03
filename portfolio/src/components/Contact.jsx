@@ -15,7 +15,7 @@ const Contact = () => (
         className="group mt-8 block break-words font-display text-[11vw] leading-[0.9] md:text-[8vw]"
       >
         <span className="italic text-dim transition-colors duration-500 group-hover:text-paper">Écrivons</span>
-        -nous <span className="inline-block text-accent transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-2">↗</span>
+        -nous <span className="inline-block text-accent transition duration-500 group-hover:text-comp group-hover:-translate-y-2 group-hover:translate-x-2">↗</span>
       </a>
     </Reveal>
     <div className="mt-16 grid grid-cols-2 gap-6 border-t border-line py-8 text-sm md:grid-cols-4">

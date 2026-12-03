@@ -5,9 +5,9 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; background: #131313; }
+  html { scroll-behavior: smooth; background: #0E0D11; }
   body { @apply bg-ink font-sans text-paper antialiased; }
-  ::selection { @apply bg-paper text-ink; }
+  ::selection { @apply bg-accent text-ink; }
 }
 
 @layer components {

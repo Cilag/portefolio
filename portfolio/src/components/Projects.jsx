@@ -15,7 +15,7 @@ const ProjectRow = ({ project, number, open, onToggle }) => (
       aria-expanded={open}
       className="group grid w-full grid-cols-12 items-baseline gap-x-4 py-6 text-left transition-colors md:py-8"
     >
-      <span className="label col-span-2 md:col-span-1">({pad(number)})</span>
+      <span className="label col-span-2 transition-colors group-hover:text-accent md:col-span-1">({pad(number)})</span>
       <span className="col-span-10 font-display text-4xl leading-none transition-transform duration-500 group-hover:translate-x-3 md:col-span-6 md:text-6xl">
         {project.title}
       </span>
@@ -40,20 +40,20 @@ const ProjectRow = ({ project, number, open, onToggle }) => (
           className="overflow-hidden"
         >
           <div className="grid grid-cols-12 gap-x-4 gap-y-6 pb-10">
-            <p className="col-span-12 font-display text-2xl italic text-dim md:col-span-4 md:col-start-2">
+            <p className="col-span-12 font-display text-2xl italic text-accent md:col-span-4 md:col-start-2">
               {project.summary}
             </p>
             <div className="col-span-12 md:col-span-6">
               <p className="mb-6 text-lg font-light leading-relaxed">{project.description}</p>
               <ul className="flex flex-wrap gap-2">
                 {project.technologies.map((t) => (
-                  <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-dim">
+                  <li key={t} className="rounded-full border border-accent/30 bg-accent/5 px-3 py-1 font-mono text-xs text-accent">
                     {t}
                   </li>
                 ))}
               </ul>
               {project.link && (
-                <a href={project.link} target="_blank" rel="noreferrer" className="link-underline mt-6 inline-block">
+                <a href={project.link} target="_blank" rel="noreferrer" className="link-underline mt-6 inline-block text-comp">
                   Voir le site ↗
                 </a>
               )}

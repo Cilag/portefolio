@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 const Contact = () => (
   <footer id="contact" className="scroll-mt-24 pt-24 md:pt-40">
     <Reveal>
-      <span className="label">(04) Contact —</span>
+      <span className="label">(05) Contact —</span>
       <p className="mt-6 max-w-3xl text-xl font-light text-dim">
         Une alternance, un projet, une question sur le homelab ? Écrivez-moi.
       </p>

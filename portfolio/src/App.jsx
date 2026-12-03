@@ -1,7 +1,7 @@
 import NavBar from "./components/NavBar";
 import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
 import Projects from "./components/Projects";
+import Skills from "./components/Skills";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
@@ -11,8 +11,8 @@ const App = () => (
     <NavBar />
     <main className="mx-auto max-w-[1600px] px-4 md:px-10">
       <Hero />
-      <Marquee />
       <Projects />
+      <Skills />
       <About />
       <Experience />
       <Contact />

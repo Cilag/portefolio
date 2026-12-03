@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 
 const About = () => (
   <section id="apropos" className="scroll-mt-24 py-24 md:py-40">
-    <SectionHead index="02" title="À propos" aside="Un peu plus sur moi" />
+    <SectionHead index="03" title="À propos" aside="Un peu plus sur moi" />
     <div className="grid gap-12 md:grid-cols-12">
       <Reveal className="md:col-span-4">
         <img src={aboutImg} alt="" className="aspect-[4/5] w-full object-cover grayscale transition duration-700 hover:grayscale-0" />

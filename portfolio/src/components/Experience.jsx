@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 const Experience = () => (
   <section id="parcours" className="scroll-mt-24 py-24 md:py-40">
-    <SectionHead index="03" title="Parcours" aside="Expériences" />
+    <SectionHead index="04" title="Parcours" aside="Expériences" />
     <ul>
       {EXPERIENCES.map((e) => (
         <Reveal as="li" key={e.role} className="grid grid-cols-12 gap-x-4 gap-y-4 border-b border-line py-8">

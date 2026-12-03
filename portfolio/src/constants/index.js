@@ -20,25 +20,47 @@ export const FACTS = [
   { label: "Terrain de jeu", value: "Proxmox, Docker, Linux" },
 ];
 
-export const TECHNOLOGIES = [
-  "Proxmox",
-  "Docker",
-  "Linux",
-  "Ansible",
-  "Terraform",
-  "VyOS",
-  "WireGuard",
-  "Caddy",
-  "restic",
-  "sops / age",
-  "PostgreSQL",
-  "Python",
-  "Bash",
-  "PowerShell",
-  "React",
-  "VMware",
-  "GitHub Actions",
-  "GCP",
+// Compétences, d'après le CV et les projets du homelab. Chaque groupe devient un bandeau qui défile.
+export const SKILLS = [
+  {
+    id: "01",
+    label: "Systèmes & virtualisation",
+    tone: "mauve",
+    items: ["Proxmox", "Linux", "Windows Server", "VMware", "VirtualBox", "Vagrant", "Docker", "LXC", "systemd"],
+  },
+  {
+    id: "02",
+    label: "Réseau & sécurité",
+    tone: "comp",
+    items: ["GNS3", "VyOS", "VLAN", "WireGuard", "DNS / AdGuard", "Caddy", "PKI interne", "nftables", "sops / age"],
+  },
+  {
+    id: "03",
+    label: "Automatisation & ops",
+    tone: "paper",
+    items: ["Ansible", "Terraform", "Bash", "PowerShell", "GitHub Actions", "restic", "Uptime Kuma", "GCP"],
+  },
+  {
+    id: "04",
+    label: "Développement",
+    tone: "outline",
+    items: ["Python", "Go", "C#", "Java", "JavaScript", "TypeScript", "React", "PHP", "MySQL", "PostgreSQL", "Unity", "Figma"],
+  },
+];
+
+export const SAVOIR_FAIRE = [
+  "Configurer des services sous Linux",
+  "Administrer un serveur Windows",
+  "Installer et configurer des composants réseau",
+  "Concevoir et exposer une API",
+  "Évaluer la sécurité applicative",
+  "Rédiger un cahier des charges",
+];
+
+export const LANGUES = [
+  { name: "Français", level: "Natif" },
+  { name: "Anglais", level: "Intermédiaire" },
+  { name: "Espagnol", level: "Intermédiaire" },
 ];
 
 export const EXPERIENCES = [

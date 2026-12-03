@@ -3,6 +3,7 @@ import { IDENTITY } from "../constants";
 
 const LINKS = [
   { href: "#projets", label: "projets" },
+  { href: "#competences", label: "compétences" },
   { href: "#apropos", label: "à propos" },
   { href: "#parcours", label: "parcours" },
   { href: "#contact", label: "contact" },

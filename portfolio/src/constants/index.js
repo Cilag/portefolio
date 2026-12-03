@@ -6,7 +6,7 @@ export const IDENTITY = {
   github: "https://github.com/Cilag",
 };
 
-export const HERO_CONTENT = `Je construis, je documente et je fais tourner ma propre infrastructure : un serveur Proxmox à la maison, une dizaine de services en conteneurs, des sauvegardes qui se restaurent vraiment et des outils qui se surveillent tout seuls. Actuellement en alternance, je cherche un CDI ou un CDD en infrastructure système et réseau.`;
+export const HERO_CONTENT = `Je construis, je documente et je fais tourner ma propre infrastructure : un serveur Proxmox à la maison, une dizaine de services en conteneurs, des sauvegardes qui se restaurent vraiment et des outils qui se surveillent tout seuls. En alternance depuis 2024, je cherche un CDI ou un CDD en infrastructure système et réseau.`;
 
 export const ABOUT_TEXT = [
   `Tout a commencé par une question simple : comment ça marche, vraiment ? Depuis, j'apprends en construisant. Mon homelab est mon atelier : chaque service y est décrit dans un dépôt Git, déployé par une seule commande, sauvegardé automatiquement et surveillé.`,
@@ -68,6 +68,20 @@ export const LANGUES = [
 ];
 
 export const EXPERIENCES = [
+  {
+    year: "Depuis 2024",
+    role: "Alternant support IT",
+    company: "Ynov, siège de Mérignac",
+    description: `En alternance depuis 2024 : traitement et orientation des tickets des utilisateurs, support technique de niveau 1, préparation et configuration des ordinateurs portables et des tours, et conduite d'un projet pour améliorer l'efficacité des services avec les autres départements.`,
+    technologies: ["Support N1", "Ticketing", "Windows", "Configuration matérielle"],
+  },
+  {
+    year: "Depuis 2024",
+    role: "Master Informatique, Infrastructure & SI",
+    company: "Ynov Bordeaux, en alternance",
+    description: `Formation en alternance orientée infrastructure et systèmes d'information : administration Linux et Windows, réseau, virtualisation, automatisation et sécurité.`,
+    technologies: ["Linux", "Windows Server", "Réseau", "Virtualisation"],
+  },
   {
     year: "2024",
     role: "Stagiaire en infrastructure système et réseau",

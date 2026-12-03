@@ -1,59 +1,63 @@
-import { HERO_CONTENT } from '../constants'
-import profilePic from '../assets/guillaumeProfile.jpg'
-import { motion} from 'framer-motion'
+import { motion, useReducedMotion } from "framer-motion";
+import { HERO_CONTENT, IDENTITY } from "../constants";
+import profilePic from "../assets/guillaumeProfile.jpg";
 
-const container = (delay) => ({
-    hidden: {x: -100, opacity: 0},
-    visible: {
-        x: 0,
-        opacity: 1,
-        transition: {duration: 0.5, delay: delay}
-    },
-});
-const Hero = () => {
+const Line = ({ children, delay, className = "" }) => {
+  const reduce = useReducedMotion();
   return (
-    <div className="border-b border-neutral-500 pb-4 lg:mb-35">
-        <div className="flex flex-wrap">
-            <div className="w-full lg:w-1/2">
-                <div className="flex flex-col items-center lg:items-start">
-                    <motion.h1 
-                    variants={container(0)}
-                    initial="hidden"
-                    animate="visible"
-                    className="pb-16 text-6xl font-thin tracking-tight lg:mt-16 lg:text-8xl"
-                    >
-                      Guillaume Ozoux
-                    </motion.h1>
-                    <motion.span
-                    variants={container(0.5)}
-                    initial="hidden"
-                    animate="visible"
-                    className="bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 bg-clip-text text-4xl tracking-tight text-transparent"
-                    >
-                      Recherche Alternance en infrastructure système et réseau
-                    </motion.span>
-                    <motion.p 
-                    variants={container(1)}
-                    initial="hidden"
-                    animate="visible"
-                    className="my- max-w-xl py-6 font-light tracking-tighter"
-                    >
-                      <p className="mb-4 text-neutral-200 text-2xl">{HERO_CONTENT}</p>
-                    </motion.p>
-                </div>
-            </div>
-            <div className="w-full lg:w-1/2">
-                <div className="flex justify-center items-center">
-                    <motion.img 
-                    initial={{x: 100, opacity: 0}} 
-                    animate={{x: 0, opacity: 1}}
-                    transition={{duration: 1, delay: 1.2}}
-                    className="rounded" src={profilePic} alt="profile" />
-                </div>
-            </div>
-        </div>
-    </div>
-  )
-}
+    <span className="block overflow-hidden">
+      <motion.span
+        className={`block ${className}`}
+        initial={reduce ? false : { y: "105%" }}
+        animate={{ y: 0 }}
+        transition={{ duration: 1.1, delay, ease: [0.2, 0.7, 0.2, 1] }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+};
 
-export default Hero
+const Hero = () => (
+  <section id="top" className="flex min-h-[100svh] flex-col justify-end pb-10 pt-32">
+    <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <span className="label flex items-center gap-2">
+        <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+        {IDENTITY.status} — disponible
+      </span>
+      <span className="label">({IDENTITY.role})</span>
+    </div>
+
+    <h1 className="font-display text-[25vw] leading-[0.82] tracking-[-0.02em] md:text-[21vw]">
+      <Line delay={0.1}>Guillaume</Line>
+      <Line delay={0.25} className="pl-[8vw] italic text-dim">
+        Ozoux<span className="text-accent">.</span>
+      </Line>
+    </h1>
+
+    <div className="mt-12 grid gap-10 border-t border-line pt-8 md:grid-cols-12">
+      <motion.img
+        src={profilePic}
+        alt="Portrait de Guillaume Ozoux"
+        className="hidden aspect-[4/5] w-full object-cover grayscale md:col-span-2 md:block"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 0.8 }}
+      />
+      <motion.p
+        className="max-w-2xl text-xl font-light leading-snug md:col-span-6 md:col-start-4 md:text-2xl"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.6 }}
+      >
+        {HERO_CONTENT}
+      </motion.p>
+      <div className="flex flex-col justify-end gap-2 md:col-span-3 md:col-start-10 md:items-end">
+        <a href="#projets" className="link-underline text-lg">→ Voir les projets</a>
+        <a href="#contact" className="link-underline text-lg">→ Me contacter</a>
+      </div>
+    </div>
+  </section>
+);
+
+export default Hero;

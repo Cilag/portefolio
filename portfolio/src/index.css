@@ -21,7 +21,15 @@
 
 .tape:hover .tape-track { animation-play-state: paused; }
 
+/* Barre de navigation : descente à l'arrivée, puis liens en cascade. */
+@keyframes nav-drop { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes nav-rise { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.nav-enter { animation: nav-drop .7s cubic-bezier(.2,.7,.2,1) backwards; }
+.nav-item { animation: nav-rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.35s + var(--i, 0) * 70ms); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee, .animate-marquee-reverse { animation: none; }
+  .nav-enter, .nav-item { animation: none; }
+  header.nav-enter, header.nav-enter * { transition: none !important; }
 }

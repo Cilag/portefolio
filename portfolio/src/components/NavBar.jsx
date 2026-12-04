@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IDENTITY } from "../constants";
 
 const LINKS = [
-  { href: "#projets", label: "projets" },
-  { href: "#competences", label: "compétences" },
-  { href: "#apropos", label: "à propos" },
-  { href: "#parcours", label: "parcours" },
-  { href: "#contact", label: "contact" },
+  { href: "#projets", label: "Projets" },
+  { href: "#competences", label: "Compétences" },
+  { href: "#apropos", label: "À propos" },
+  { href: "#parcours", label: "Parcours" },
+  { href: "#contact", label: "Contact" },
 ];
 
 const bordeauxTime = () =>
@@ -14,29 +14,82 @@ const bordeauxTime = () =>
 
 const NavBar = () => {
   const [time, setTime] = useState(bordeauxTime());
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState(null);
+  const [bar, setBar] = useState({ left: 0, width: 0 });
+  const linkRefs = useRef({});
+
   useEffect(() => {
     const id = setInterval(() => setTime(bordeauxTime()), 30000);
     return () => clearInterval(id);
   }, []);
 
+  // Barre masquée en descendant, réaffichée en remontant.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      setHidden(y > 160 && y > last);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Section visible à l'écran : sert à placer l'indicateur mauve.
+  useEffect(() => {
+    const sections = LINKS.map((l) => document.querySelector(l.href)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const place = () => {
+      const el = linkRefs.current[active];
+      setBar(el ? { left: el.offsetLeft, width: el.offsetWidth } : { left: 0, width: 0 });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-ink/85 backdrop-blur-md">
+    <header
+      className={`nav-enter fixed inset-x-0 top-0 z-50 border-b bg-ink/85 backdrop-blur-md transition-[transform,border-color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      } ${scrolled ? "border-accent/25" : "border-transparent"}`}
+    >
       <nav className="mx-auto flex max-w-[1600px] items-start justify-between px-4 py-5 text-sm text-paper md:px-10">
-        <a href="#top" className="leading-tight">
-          <span className="block lowercase">{IDENTITY.name}</span>
+        <a href="#top" className="nav-item leading-tight" style={{ "--i": 0 }}>
+          <span className="block">{IDENTITY.name}</span>
           <span className="label">Bordeaux — {time}</span>
         </a>
-        <ol className="hidden gap-8 md:flex">
+        <ul className="relative hidden gap-8 md:flex">
           {LINKS.map((l, i) => (
-            <li key={l.href}>
-              <a href={l.href} className="link-underline">
-                <span className="label mr-1.5">0{i + 1}</span>
+            <li key={l.href} className="nav-item" style={{ "--i": i + 1 }}>
+              <a
+                href={l.href}
+                ref={(el) => (linkRefs.current[l.href] = el)}
+                className={`link-underline transition-colors duration-300 ${active === l.href ? "text-accent" : ""}`}
+              >
                 {l.label}
               </a>
             </li>
           ))}
-        </ol>
-        <a href={IDENTITY.github} target="_blank" rel="noreferrer" className="link-underline">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-2 h-px bg-accent transition-all duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
+            style={{ left: bar.left, width: bar.width, opacity: bar.width ? 1 : 0 }}
+          />
+        </ul>
+        <a href={IDENTITY.github} target="_blank" rel="noreferrer" className="nav-item link-underline" style={{ "--i": 6 }}>
           GitHub ↗
         </a>
       </nav>

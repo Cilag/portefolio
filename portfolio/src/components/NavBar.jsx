@@ -19,6 +19,7 @@ const NavBar = () => {
   const [active, setActive] = useState(null);
   const [bar, setBar] = useState({ left: 0, width: 0 });
   const linkRefs = useRef({});
+  const listRef = useRef(null);
 
   useEffect(() => {
     const id = setInterval(() => setTime(bordeauxTime()), 30000);
@@ -50,14 +51,23 @@ const NavBar = () => {
     return () => io.disconnect();
   }, []);
 
+  // Position de l'indicateur mesurée par rapport à la liste, et recalculée
+  // quand la taille des liens change (chargement des polices, redimensionnement).
   useEffect(() => {
     const place = () => {
       const el = linkRefs.current[active];
-      setBar(el ? { left: el.offsetLeft, width: el.offsetWidth } : { left: 0, width: 0 });
+      const list = listRef.current;
+      if (!el || !list) return setBar({ left: 0, width: 0 });
+      const a = el.getBoundingClientRect();
+      const b = list.getBoundingClientRect();
+      setBar({ left: a.left - b.left, width: a.width });
     };
     place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    const ro = new ResizeObserver(place);
+    if (listRef.current) ro.observe(listRef.current);
+    Object.values(linkRefs.current).forEach((el) => el && ro.observe(el));
+    document.fonts?.ready.then(place);
+    return () => ro.disconnect();
   }, [active]);
 
   return (
@@ -71,7 +81,7 @@ const NavBar = () => {
           <span className="block">{IDENTITY.name}</span>
           <span className="label">Bordeaux — {time}</span>
         </a>
-        <ul className="relative hidden gap-8 md:flex">
+        <ul ref={listRef} className="relative hidden gap-8 md:flex">
           {LINKS.map((l, i) => (
             <li key={l.href} className="nav-item" style={{ "--i": i + 1 }}>
               <a
@@ -85,8 +95,8 @@ const NavBar = () => {
           ))}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 h-px bg-accent transition-all duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
-            style={{ left: bar.left, width: bar.width, opacity: bar.width ? 1 : 0 }}
+            className="pointer-events-none absolute -bottom-2 left-0 h-px bg-accent transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
+            style={{ transform: `translateX(${bar.left}px)`, width: bar.width, opacity: bar.width ? 1 : 0 }}
           />
         </ul>
         <a href={IDENTITY.github} target="_blank" rel="noreferrer" className="nav-item link-underline" style={{ "--i": 6 }}>
